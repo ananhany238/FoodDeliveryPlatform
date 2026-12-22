@@ -1,3 +1,13 @@
-﻿namespace FoodDeliveryPlatform.Interfaces;
+﻿using FoodDeliveryPlatform.Models.Reviews;
 
-public interface IRateable { }
+namespace FoodDeliveryPlatform.Interfaces;
+
+public interface IRateable
+{
+    double Average { get; }
+    int Id { get; }
+    int RatingsCount { get; }
+
+    void AddRating(Review review);
+
+}
