@@ -1,3 +1,6 @@
 ﻿namespace FoodDeliveryPlatform.Models.Restaurants;
 
-public class RegularDish : Dish { }
+public class RegularDish : Dish 
+{ 
+
+}
