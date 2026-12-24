@@ -78,13 +78,13 @@ public class CartService {
         cart.RemoveItem(itemId);
     }
 
-    //public decimal GetCartTotal(Cart cart)
-    //{
-    //    if (cart == null)
-    //        throw new ArgumentNullException(nameof(cart));
+    public decimal GetCartTotal(Cart cart)
+    {
+        if (cart == null)
+            throw new ArgumentNullException(nameof(cart));
 
-    //    return cart.CalculateSubtotal();
-    //}
+        return cart.CalculateSubtotal();
+    }
 
     public void ClearCart(Cart cart)
     {

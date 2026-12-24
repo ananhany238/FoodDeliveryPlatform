@@ -33,11 +33,11 @@ public class Cart {
             throw new InvalidCartException("Cannot add a null item.");
         }
 
-        //if (item.Dish.RestaurantId != Restaurant.Id)
-        //{
-        //    throw new InvalidCartException(
-        //        "You cannot add items from different restaurants.");
-        //}
+        if (item.Dish.RestaurantId != Restaurant.Id)
+        {
+            throw new InvalidCartException(
+                "You cannot add items from different restaurants.");
+        }
 
         Items.Add(item);
     }
@@ -66,17 +66,17 @@ public class Cart {
     }
 
 
-    //public decimal CalculateSubtotal()
-    //{
-    //    decimal subtotal = 0;
+    public decimal CalculateSubtotal()
+    {
+        decimal subtotal = 0;
 
-    //    foreach (CartItem item in Items)
-    //    {
-    //        subtotal += item.CalculateTotal();
-    //    }
+        foreach (CartItem item in Items)
+        {
+            subtotal += item.CalculateTotal();
+        }
 
-    //    return subtotal;
-    //}
+        return subtotal;
+    }
 
     public void Clear()
     {
@@ -84,15 +84,15 @@ public class Cart {
     }
 
 
-    // ToString
-    //public override string ToString()
-    //{
-    //    return $"Cart ID: {Id}\n" +
-    //           $"Customer: {Customer.Name}\n" +
-    //           $"Restaurant: {Restaurant.Name}\n" +
-    //           $"Items Count: {Items.Count}\n" +
-    //           $"Subtotal: {CalculateSubtotal():C}";
-    //}
+    
+    public override string ToString()
+    {
+        return $"Cart ID: {Id}\n" +
+               $"Customer: {Customer.Name}\n" +
+               $"Restaurant: {Restaurant.Name}\n" +
+               $"Items Count: {Items.Count}\n" +
+               $"Subtotal: {CalculateSubtotal():C}";
+    }
 
 
 

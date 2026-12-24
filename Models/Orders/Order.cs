@@ -1,5 +1,9 @@
-﻿namespace FoodDeliveryPlatform.Models.Orders;
+﻿using FoodDeliveryPlatform.Models.Users;
+using FoodDeliveryPlatform.Models.Restaurants;
+using FoodDeliveryPlatform.Exceptions;
 
+
+namespace FoodDeliveryPlatform.Models.Orders;
 public class Order {
 
     public int Id { get; private set; }
@@ -36,8 +40,8 @@ public class Order {
             throw new ArgumentNullException(nameof(restaurant));
 
         if (items == null || items.Count == 0)
-            throw new InvalidOrderStatusException(
-                "An order must contain at least one item.");
+            throw new ArgumentException(
+                "An order must contain at least one item.", nameof(items));
 
         foreach (OrderItem item in items)
         {
