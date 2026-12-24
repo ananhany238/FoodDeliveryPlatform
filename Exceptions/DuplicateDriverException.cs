@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace FoodDeliveryPlatform.Exceptions;
 
-namespace FoodDeliveryPlatform.Exceptions
+public class DuplicateDriverException : Exception
 {
-    internal class DuplicateDriverException
+    public DuplicateDriverException(string message) : base(message)
     {
     }
 }

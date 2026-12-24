@@ -7,7 +7,6 @@ namespace FoodDeliveryPlatform.Services;
 
 public class RatingService
 {
-
     private readonly List<Review> _reviews = new List<Review>();
     private readonly OrderService _orderService;
     private readonly RestaurantService _restaurantService;
@@ -31,29 +30,31 @@ public class RatingService
             throw new InvalidReviewException("Only delivered orders can be reviewed.");
 
         int targetId = targetType == ReviewTargetType.Restaurant ? order.RestaurantId : order.DriverId;
-        //
+
         bool alreadyReviewed = _reviews.Any(r => r.OrderId == order.Id && r.TargetType == targetType && r.TargetId == targetId);
         if (alreadyReviewed)
             throw new InvalidReviewException("You have already reviewed this item.");
 
-        IRateable target = targetType == ReviewTargetType.Restaurant ? (IRateable)_restaurantService.GetRestaurant(targetId) : (IRateable)_driverService.GetDriver(targetId);
+        IRateable target = targetType == ReviewTargetType.Restaurant
+            ? (IRateable)_restaurantService.GetRestaurant(targetId)
+            : (IRateable)_driverService.GetDriver(targetId);
+
+        if (target == null)
+            throw new InvalidReviewException("The restaurant or driver for this order was not found.");
 
         Review review = new Review(customerId, targetId, targetType, orderId, score, comment);
         target.AddRating(review);
         _reviews.Add(review);
         return review;
-
-
     }
 
     public List<Review> GetReviewsFor(int targetId, ReviewTargetType targetType)
     {
-        var reviews = _reviews.Where(r => r.TargetId == targetId && r.TargetType == targetType).ToList();
-        return reviews;
+        return _reviews.Where(r => r.TargetId == targetId && r.TargetType == targetType).ToList();
     }
+
     public List<Review> GetAllReviews()
     {
         return new List<Review>(_reviews);
     }
-
 }

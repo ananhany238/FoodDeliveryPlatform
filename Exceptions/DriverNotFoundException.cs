@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace FoodDeliveryPlatform.Exceptions;
 
-namespace FoodDeliveryPlatform.Exceptions
+public class DriverNotFoundException : Exception
 {
-    internal class DriverNotFoundException
+    public DriverNotFoundException(string message) : base(message)
     {
     }
 }
