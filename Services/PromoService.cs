@@ -1,6 +1,10 @@
-﻿namespace FoodDeliveryPlatform.Services;
+﻿using FoodDeliveryPlatform.Exceptions;
+using FoodDeliveryPlatform.Models.Promotions;
+using FoodDeliveryPlatform.Models.Orders;
 
-public class PromoService 
+namespace FoodDeliveryPlatform.Services;
+
+public class PromoService
 {
     private List<PromoCode> _promoCodes = new List<PromoCode>();
     public void AddPromoCode(PromoCode promo)
@@ -35,11 +39,10 @@ public class PromoService
         throw new InvalidPromoCodeException(
             "Promo code does not exist.");
     }
-
-    public decimal CalculateDiscount(string code,decimal orderAmount,decimal deliveryFee)
+    public void ApplyPromoCode(Order order, string code)
     {
-        if (orderAmount < 0 || deliveryFee < 0)
-            throw new ArgumentException("Invalid amount.");
+        if (order == null)
+            throw new ArgumentNullException(nameof(order));
 
         PromoCode promo = GetPromoCode(code);
 
@@ -47,21 +50,22 @@ public class PromoService
             throw new InvalidPromoCodeException(
                 "Promo code is expired or inactive.");
 
-        if (orderAmount < promo.MinimumOrderAmount)
+        if (order.TotalPrice < promo.MinimumOrderAmount)
             throw new InvalidPromoCodeException(
                 "Order amount is less than the minimum required amount.");
 
+        decimal discount;
+
         if (promo is FreeDeliveryPromo)
-            return promo.CalculateDiscount(deliveryFee);
+        {
+            discount = promo.CalculateDiscount(order.DeliveryFee);
+        }
+        else
+        {
+            discount = promo.CalculateDiscount(order.TotalPrice);
+        }
 
-        return promo.CalculateDiscount(orderAmount);
-    }
-
-    public decimal CalculateFinalPrice(string code,decimal orderAmount,decimal deliveryFee)
-    {
-        decimal discount = CalculateDiscount(code, orderAmount, deliveryFee);
-
-        return orderAmount + deliveryFee - discount;
+        order.ApplyPromoCode(promo, discount);
     }
 
 }

@@ -1,5 +1,6 @@
-﻿namespace FoodDeliveryPlatform.Models.Orders;
+﻿using FoodDeliveryPlatform.Models.Restaurants;
 
+namespace FoodDeliveryPlatform.Models.Orders;
 public class OrderItem {
     public int Id { get; private set; }
     public int DishId { get; private set; }

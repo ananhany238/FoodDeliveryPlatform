@@ -1,6 +1,7 @@
 ﻿using FoodDeliveryPlatform.Models.Users;
 using FoodDeliveryPlatform.Models.Restaurants;
 using FoodDeliveryPlatform.Exceptions;
+using FoodDeliveryPlatform.Models.Promotions;
 
 
 namespace FoodDeliveryPlatform.Models.Orders;
@@ -12,6 +13,16 @@ public class Order {
     public List<OrderItem> Items { get; private set; }
     public OrderStatus Status { get; private set; }
     public DateTime CreatedAt { get; private set; }
+    public PromoCode? AppliedPromoCode { get; private set; }
+    public decimal DeliveryFee { get; private set; }
+    public decimal DiscountAmount { get; private set; }
+    public decimal FinalPrice
+    {
+        get
+        {
+            return TotalPrice + DeliveryFee - DiscountAmount;
+        }
+    }
 
     public decimal TotalPrice
     {
@@ -113,5 +124,34 @@ public class Order {
         }
 
         Status = OrderStatus.Cancelled;
+    }
+
+
+    public void SetDeliveryFee(decimal deliveryFee)
+    {
+        if (deliveryFee < 0)
+            throw new ArgumentException("Invalid delivery fee.");
+
+        if (AppliedPromoCode != null)
+            throw new InvalidOperationException(
+                "Cannot change delivery fee after applying a promo code.");
+
+        DeliveryFee = deliveryFee;
+    }
+
+    public void ApplyPromoCode(PromoCode promo, decimal discountAmount)
+    {
+        if (promo == null)
+            throw new ArgumentNullException(nameof(promo));
+
+        if (AppliedPromoCode != null)
+            throw new InvalidPromoCodeException(
+                "Only one promo code can be applied to an order.");
+
+        if (discountAmount < 0 || discountAmount > TotalPrice + DeliveryFee)
+            throw new ArgumentException("Invalid discount amount.");
+
+        AppliedPromoCode = promo;
+        DiscountAmount = discountAmount;
     }
 }
