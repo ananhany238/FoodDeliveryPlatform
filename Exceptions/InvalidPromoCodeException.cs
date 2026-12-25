@@ -1,3 +1,10 @@
 ﻿namespace FoodDeliveryPlatform.Exceptions;
 
-public class InvalidPromoCodeException : Exception { }
+public class InvalidPromoCodeException : Exception 
+{
+    public InvalidPromoCodeException(string message)
+        : base(message)
+    {
+    }
+
+}
