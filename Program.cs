@@ -1,5 +1,6 @@
 ﻿using FoodDeliveryPlatform.Exceptions;
-using FoodDeliveryPlatform.Models.Reviews;
+using FoodDeliveryPlatform.Services;
+using FoodDeliveryPlatform.UI;
 
 namespace FoodDeliveryPlatform
 {
@@ -7,42 +8,52 @@ namespace FoodDeliveryPlatform
     {
         static void Main(string[] args)
         {
+            JsonFileStorage storage = new JsonFileStorage();
 
-            //Test code 
+            CustomerService customerService = new CustomerService();
+            RestaurantService restaurantService = new RestaurantService();
+            DriverService driverService = new DriverService();
+            OrderService orderService = new OrderService();
+            CartService cartService = new CartService();
+            PromoService promoService = new PromoService();
+            DeliveryService deliveryService = new DeliveryService(driverService);
+            RatingService ratingService = new RatingService(orderService, restaurantService, driverService);
 
+            DataManager dataManager = new DataManager(storage, customerService, restaurantService, driverService, promoService, orderService, ratingService);
 
-            //try
-            //{
-            //    Review good = new Review(1, 9, ReviewTargetType.Driver, 1, 5, "late delivery");
-            //    Console.WriteLine(good);
+            bool canSave = true;
 
-            //    Review bad = new Review(-9, 9, ReviewTargetType.Driver, 1, 5, "late delivery");
-            //    Console.WriteLine(bad);
-            //}
-            //catch (InvalidRatingException ex)
-            //{
-            //    Console.WriteLine("Error: " + ex.Message);
-            //}
+            try
+            {
+                dataManager.LoadAll();
+            }
+            catch (StorageException ex)
+            {
+                canSave = false;
+                Console.WriteLine("Could not load saved data: " + ex.Message);
+                Console.WriteLine("Saving on exit is turned off so the damaged file is not overwritten.");
+            }
 
+            CustomerMenu customerMenu = new CustomerMenu(customerService, restaurantService, cartService, orderService, promoService, deliveryService, ratingService);
+            RestaurantMenu restaurantMenu = new RestaurantMenu(restaurantService, orderService, deliveryService);
+            DriverMenu driverMenu = new DriverMenu(driverService, ratingService);
+            AdminMenu adminMenu = new AdminMenu(restaurantService, orderService, driverService, ratingService, promoService, dataManager);
+            MainMenu mainMenu = new MainMenu(customerMenu, restaurantMenu, driverMenu, adminMenu);
 
+            mainMenu.Run();
 
-
-
-
-
-
-
-
-
-
-            
-
-
-
-
-
-
-
+            if (canSave)
+            {
+                try
+                {
+                    dataManager.SaveAll();
+                    Console.WriteLine("Data saved. Goodbye.");
+                }
+                catch (StorageException ex)
+                {
+                    Console.WriteLine("Could not save data: " + ex.Message);
+                }
+            }
         }
     }
 }

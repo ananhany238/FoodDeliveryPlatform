@@ -1,1 +1,60 @@
-﻿[]
+﻿[
+  {
+    "Id": 1,
+    "Name": "Pizza Corner",
+    "Address": "5 Nile Road",
+    "X": 0,
+    "Y": 0,
+    "Dishes": [
+      {
+        "Kind": "regular",
+        "Id": 1,
+        "Name": "Margherita",
+        "BasePrice": 90
+      },
+      {
+        "Kind": "customizable",
+        "Id": 2,
+        "Name": "Burger",
+        "SmallPrice": 60,
+        "MediumPrice": 80,
+        "LargePrice": 100
+      },
+      {
+        "Kind": "combo",
+        "Id": 3,
+        "Name": "Lunch Combo",
+        "DiscountPercent": 10,
+        "ItemIds": [ 1, 2 ]
+      }
+    ],
+    "Extras": [
+      {
+        "Id": 1,
+        "Name": "Extra cheese",
+        "Price": 15
+      },
+      {
+        "Id": 2,
+        "Name": "Spicy sauce",
+        "Price": 5
+      }
+    ]
+  },
+  {
+    "Id": 2,
+    "Name": "Sushi Time",
+    "Address": "20 Harbor Street",
+    "X": 10,
+    "Y": 10,
+    "Dishes": [
+      {
+        "Kind": "regular",
+        "Id": 1,
+        "Name": "Salmon Roll",
+        "BasePrice": 120
+      }
+    ],
+    "Extras": []
+  }
+]

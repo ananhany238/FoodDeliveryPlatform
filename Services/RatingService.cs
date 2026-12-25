@@ -23,19 +23,31 @@ public class RatingService
     {
         Order order = _orderService.GetOrder(orderId);
 
-        if (order == null || order.CustomerId != customerId)
+        if (order.Customer.Id != customerId)
             throw new InvalidReviewException("Invalid order or customer.");
 
         if (order.Status != OrderStatus.Delivered)
             throw new InvalidReviewException("Only delivered orders can be reviewed.");
 
-        int targetId = targetType == ReviewTargetType.Restaurant ? order.RestaurantId : order.DriverId;
+        int targetId;
+
+        if (targetType == ReviewTargetType.Restaurant)
+        {
+            targetId = order.Restaurant.Id;
+        }
+        else
+        {
+            if (order.Driver == null)
+                throw new InvalidReviewException("This order had no driver to review.");
+
+            targetId = order.Driver.Id;
+        }
 
         bool alreadyReviewed = _reviews.Any(r => r.OrderId == order.Id && r.TargetType == targetType && r.TargetId == targetId);
         if (alreadyReviewed)
             throw new InvalidReviewException("You have already reviewed this item.");
 
-        IRateable target = FindTarget(targetType, targetId);
+        IRateable? target = FindTarget(targetType, targetId);
 
         if (target == null)
             throw new InvalidReviewException("The restaurant or driver for this order was not found.");
@@ -55,16 +67,7 @@ public class RatingService
 
         foreach (Review review in loaded)
         {
-            IRateable target;
-
-            try
-            {
-                target = FindTarget(review.TargetType, review.TargetId);
-            }
-            catch (DriverNotFoundException)
-            {
-                target = null;
-            }
+            IRateable? target = FindTarget(review.TargetType, review.TargetId);
 
             if (target == null)
                 throw new StorageException($"Review {review.Id} refers to a {review.TargetType} with id {review.TargetId} that does not exist.");
@@ -89,10 +92,18 @@ public class RatingService
         return new List<Review>(_reviews);
     }
 
-    private IRateable FindTarget(ReviewTargetType targetType, int targetId)
+    private IRateable? FindTarget(ReviewTargetType targetType, int targetId)
     {
-        return targetType == ReviewTargetType.Restaurant
-            ? (IRateable)_restaurantService.GetRestaurant(targetId)
-            : (IRateable)_driverService.GetDriver(targetId);
+        if (targetType == ReviewTargetType.Restaurant)
+            return _restaurantService.GetRestaurantById(targetId);
+
+        try
+        {
+            return _driverService.GetDriver(targetId);
+        }
+        catch (DriverNotFoundException)
+        {
+            return null;
+        }
     }
 }

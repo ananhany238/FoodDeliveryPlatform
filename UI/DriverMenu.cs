@@ -23,7 +23,7 @@ public class DriverMenu
         while (running)
         {
             Console.WriteLine();
-            Console.WriteLine("=== Driver Menu ===");
+            Console.WriteLine(" Driver Menu ");
             Console.WriteLine("1. View my rating and reviews");
             Console.WriteLine("2. Change my availability");
             Console.WriteLine("3. Back");
@@ -49,9 +49,11 @@ public class DriverMenu
             }
             catch (Exception ex) when (ex is InvalidReviewException
                 or InvalidRatingException
+                or InvalidOrderStatusException
                 or DriverNotFoundException
                 or NoDriverAvailableException
-                or StorageException)
+                or StorageException
+                or ArgumentException)
             {
                 Console.WriteLine("Error: " + ex.Message);
             }
@@ -89,12 +91,12 @@ public class DriverMenu
 
         if (driver.IsAvailable)
         {
-            driver.MarkBusy();
+            driver.MarkAsBusy();
             Console.WriteLine("You are now marked as busy.");
         }
         else
         {
-            driver.MarkFree();
+            driver.MarkAsAvailable();
             Console.WriteLine("You are now marked as available.");
         }
     }

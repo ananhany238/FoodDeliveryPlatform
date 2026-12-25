@@ -3,7 +3,7 @@ using FoodDeliveryPlatform.Models.Orders;
 
 namespace FoodDeliveryPlatform.Services;
 
-public class OrderService 
+public class OrderService
 {
     private List<Order> _orders = new List<Order>();
 
@@ -62,6 +62,21 @@ public class OrderService
         return new List<Order>(_orders);
     }
 
+    public void LoadOrders(List<Order> loaded)
+    {
+        if (loaded == null)
+            throw new ArgumentNullException(nameof(loaded));
+
+        if (loaded.Select(o => o.Id).Distinct().Count() != loaded.Count)
+            throw new StorageException("orders.json contains two orders with the same id.");
+
+        _orders.Clear();
+        _orders.AddRange(loaded);
+
+        if (loaded.Count > 0)
+            _nextOrderId = Math.Max(_nextOrderId, loaded.Max(o => o.Id) + 1);
+    }
+
     public void AcceptOrder(int orderId)
     {
         Order order = GetOrder(orderId);
@@ -92,11 +107,9 @@ public class OrderService
         order.MarkDelivered();
     }
 
-    public void CancelOrder(int orderId)
+    public decimal CancelOrder(int orderId)
     {
         Order order = GetOrder(orderId);
-        order.Cancel();
+        return order.Cancel();
     }
-
-
 }

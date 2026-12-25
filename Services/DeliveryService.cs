@@ -22,7 +22,7 @@ public class DeliveryService
         if (pickup == null)
             throw new ArgumentNullException(nameof(pickup), "Pickup location cannot be null.");
 
-        Driver nearest = _driverService.GetAvailableDrivers()
+        Driver? nearest = _driverService.GetAvailableDrivers()
             .OrderBy(d => d.Location.DistanceTo(pickup))
             .ThenByDescending(d => d.Average)
             .ThenBy(d => d.Id)
@@ -54,12 +54,11 @@ public class DeliveryService
         if (pickup == null)
             throw new ArgumentNullException(nameof(pickup), "Pickup location cannot be null.");
 
-        if (order.DriverId != 0)
-            throw new InvalidOperationException("This order already has a driver.");
+        if (order.Driver != null)
+            throw new InvalidOrderStatusException("This order already has a driver.");
 
         Driver driver = FindNearestDriver(pickup);
-        order.AssignDriver(driver.Id);
-        driver.MarkBusy();
+        order.AssignDriver(driver);
         return driver;
     }
 
@@ -68,6 +67,6 @@ public class DeliveryService
         if (driver == null)
             throw new ArgumentNullException(nameof(driver), "Driver cannot be null.");
 
-        driver.MarkFree();
+        driver.CompleteDelivery();
     }
 }

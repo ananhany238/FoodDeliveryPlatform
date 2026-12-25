@@ -1,12 +1,32 @@
-﻿namespace FoodDeliveryPlatform.Models.Users;
+﻿using System.Text.Json.Serialization;
 
-public class Customer : User 
+namespace FoodDeliveryPlatform.Models.Users;
+
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "kind")]
+[JsonDerivedType(typeof(PremiumCustomer), "premium")]
+public class Customer : User
 {
-    public string Address { get; set; } = string.Empty;
+    private string _address = string.Empty;
+
+    public string Address
+    {
+        get => _address;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Address cannot be empty.", nameof(Address));
+            _address = value.Trim();
+        }
+    }
 
     public Customer(int id, string name, string phone, string address)
         : base(id, name, phone)
     {
         Address = address;
+    }
+
+    public virtual decimal ApplyDeliveryDiscount(decimal deliveryFee)
+    {
+        return deliveryFee;
     }
 }

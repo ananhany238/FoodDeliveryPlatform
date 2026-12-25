@@ -2,6 +2,8 @@
 
 public class MainMenu
 {
+    private const bool ShowErrorDetails = true;
+
     private readonly CustomerMenu _customerMenu;
     private readonly RestaurantMenu _restaurantMenu;
     private readonly DriverMenu _driverMenu;
@@ -22,7 +24,7 @@ public class MainMenu
         while (running)
         {
             Console.WriteLine();
-            Console.WriteLine("=== Food Delivery Platform ===");
+            Console.WriteLine(" Food Delivery Platform ");
             Console.WriteLine("1. Customer");
             Console.WriteLine("2. Restaurant");
             Console.WriteLine("3. Driver");
@@ -56,7 +58,10 @@ public class MainMenu
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Something went wrong: " + ex.Message);
+                if (ShowErrorDetails)
+                    Console.WriteLine("Something went wrong: " + ex);
+                else
+                    Console.WriteLine("Something went wrong: " + ex.Message);
             }
         }
     }

@@ -1,13 +1,22 @@
-﻿namespace FoodDeliveryPlatform.Models.Promotions;
+﻿using System.Text.Json.Serialization;
 
-public abstract class PromoCode 
+namespace FoodDeliveryPlatform.Models.Promotions;
+
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "kind")]
+[JsonDerivedType(typeof(PercentagePromo), "percentage")]
+[JsonDerivedType(typeof(FixedPromo), "fixed")]
+[JsonDerivedType(typeof(FreeDeliveryPromo), "freedelivery")]
+public abstract class PromoCode
 {
     public string Code { get; private set; }
     public DateTime ExpiryDate { get; private set; }
+
+    [JsonInclude]
     public bool IsActive { get; private set; }
+
     public decimal MinimumOrderAmount { get; private set; }
 
-    protected PromoCode(string code,DateTime expiryDate,decimal minimumOrderAmount)
+    protected PromoCode(string code, DateTime expiryDate, decimal minimumOrderAmount)
     {
         if (string.IsNullOrWhiteSpace(code))
             throw new ArgumentException("Invalid promo code.");
@@ -34,6 +43,4 @@ public abstract class PromoCode
     }
 
     public abstract decimal CalculateDiscount(decimal orderAmount);
-
-
 }

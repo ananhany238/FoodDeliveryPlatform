@@ -8,7 +8,7 @@ public class RestaurantService
 
     public List<Restaurant> GetAllRestaurants()
     {
-        return _restaurants;
+        return new List<Restaurant>(_restaurants);
     }
 
     public Restaurant? GetRestaurantById(int id)

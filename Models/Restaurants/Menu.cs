@@ -94,7 +94,12 @@ public class Menu
             return false;
         }
 
-        dish.UpdateFixedPrice(newBasePrice);
+        if (dish is not RegularDish regularDish)
+        {
+            throw new InvalidOperationException("This dish does not use a fixed base price.");
+        }
+
+        regularDish.UpdateFixedPrice(newBasePrice);
         return true;
     }
 
@@ -106,7 +111,12 @@ public class Menu
             return false;
         }
 
-        dish.UpdateSizePrices(smallPrice, mediumPrice, largePrice);
+        if (dish is not CustomizableDish customizableDish)
+        {
+            throw new InvalidOperationException("This dish does not use sizes.");
+        }
+
+        customizableDish.UpdateSizePrices(smallPrice, mediumPrice, largePrice);
         return true;
     }
 

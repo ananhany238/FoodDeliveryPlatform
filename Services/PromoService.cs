@@ -7,6 +7,7 @@ namespace FoodDeliveryPlatform.Services;
 public class PromoService
 {
     private List<PromoCode> _promoCodes = new List<PromoCode>();
+
     public void AddPromoCode(PromoCode promo)
     {
         if (promo == null)
@@ -39,6 +40,21 @@ public class PromoService
         throw new InvalidPromoCodeException(
             "Promo code does not exist.");
     }
+
+    public List<PromoCode> GetAllPromoCodes()
+    {
+        return new List<PromoCode>(_promoCodes);
+    }
+
+    public void LoadPromoCodes(List<PromoCode> loaded)
+    {
+        if (loaded == null)
+            throw new ArgumentNullException(nameof(loaded));
+
+        _promoCodes.Clear();
+        _promoCodes.AddRange(loaded);
+    }
+
     public void ApplyPromoCode(Order order, string code)
     {
         if (order == null)
@@ -65,5 +81,4 @@ public class PromoService
 
         order.ApplyPromoCode(promo, discount);
     }
-
 }
