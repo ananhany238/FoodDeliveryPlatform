@@ -23,13 +23,13 @@ public class RatingService
     {
         Order order = _orderService.GetOrder(orderId);
 
-        if (order == null || order.CustomerId != customerId)
+        if (order == null || order.Customer.Id != customerId)
             throw new InvalidReviewException("Invalid order or customer.");
 
         if (order.Status != OrderStatus.Delivered)
             throw new InvalidReviewException("Only delivered orders can be reviewed.");
 
-        int targetId = targetType == ReviewTargetType.Restaurant ? order.RestaurantId : order.DriverId;
+        int targetId = targetType == ReviewTargetType.Restaurant? order.Restaurant.Id: order.DriverId;
 
         bool alreadyReviewed = _reviews.Any(r => r.OrderId == order.Id && r.TargetType == targetType && r.TargetId == targetId);
         if (alreadyReviewed)
