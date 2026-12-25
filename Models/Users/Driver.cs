@@ -1,9 +1,9 @@
 ﻿namespace FoodDeliveryPlatform.Models.Users;
 
-public class Driver : User 
+public class Driver : User
 {
-    public bool IsAvailable { get; set; } = true;
-    public int? CurrentOrderId { get; set; }
+    public bool IsAvailable { get; private set; }
+    public int? CurrentOrderId { get; private set; }
 
     public Driver(int id, string name, string phone, bool isAvailable = true)
         : base(id, name, phone)
@@ -11,12 +11,10 @@ public class Driver : User
         IsAvailable = isAvailable;
     }
 
-    public bool PickUpOrder(int orderId)
+    public bool AssignOrder(int orderId)
     {
-        if (!IsAvailable)
-        {
+        if (!IsAvailable || orderId <= 0)
             return false;
-        }
 
         CurrentOrderId = orderId;
         IsAvailable = false;
@@ -29,13 +27,11 @@ public class Driver : User
         IsAvailable = true;
     }
 
-    public void MarkAsBusy()
+    public void SetAvailability(bool isAvailable)
     {
-        IsAvailable = false;
-    }
+        if (isAvailable && CurrentOrderId != null)
+            return;
 
-    public void MarkAsAvailable()
-    {
-        IsAvailable = true;
+        IsAvailable = isAvailable;
     }
 }

@@ -2,11 +2,19 @@
 
 public class Customer : User 
 {
-    public string Address { get; set; } = string.Empty;
+    public string Address { get; private set; }
 
     public Customer(int id, string name, string phone, string address)
         : base(id, name, phone)
     {
-        Address = address;
+        Address = string.IsNullOrWhiteSpace(address) ? string.Empty : address.Trim();
+    }
+
+    public void UpdateAddress(string newAddress)
+    {
+        if (string.IsNullOrWhiteSpace(newAddress))
+            throw new ArgumentException("Address cannot be empty.");
+
+        Address = newAddress.Trim();
     }
 }
