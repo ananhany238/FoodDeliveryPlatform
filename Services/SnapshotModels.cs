@@ -57,4 +57,6 @@ public class OrderSnapshot
     public decimal DeliveryFee { get; set; }
     public decimal DiscountAmount { get; set; }
     public decimal CancellationFee { get; set; }
+    public double? DeliveryX { get; set; }
+    public double? DeliveryY { get; set; }
 }

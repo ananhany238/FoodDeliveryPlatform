@@ -17,6 +17,7 @@ public class CustomerMenu
     private readonly PromoService _promoService;
     private readonly DeliveryService _deliveryService;
     private readonly RatingService _ratingService;
+    private readonly Action _saveData;
 
     private Customer? _customer;
     private Cart? _cart;
@@ -29,8 +30,10 @@ public class CustomerMenu
         OrderService orderService,
         PromoService promoService,
         DeliveryService deliveryService,
-        RatingService ratingService)
+        RatingService ratingService,
+        Action saveData)
     {
+        _saveData = saveData ?? throw new ArgumentNullException(nameof(saveData));
         _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
         _restaurantService = restaurantService ?? throw new ArgumentNullException(nameof(restaurantService));
         _cartService = cartService ?? throw new ArgumentNullException(nameof(cartService));
@@ -298,7 +301,8 @@ public class CustomerMenu
         Order order = _orderService.PlaceOrder(_cart);
         _cart = null;
 
-        decimal fee = _deliveryService.CalculateFee(order.Restaurant.Location, new Location(x, y));
+        order.SetDeliveryLocation(new Location(x, y));
+        decimal fee = _deliveryService.CalculateFee(order.Restaurant.Location, order.DeliveryLocation!);
         fee = customer.ApplyDeliveryDiscount(fee);
         order.SetDeliveryFee(fee);
 
@@ -321,6 +325,15 @@ public class CustomerMenu
         Console.WriteLine("Delivery: " + order.DeliveryFee.ToString("0.00"));
         Console.WriteLine("Discount: " + order.DiscountAmount.ToString("0.00"));
         Console.WriteLine("Total to pay: " + order.FinalPrice.ToString("0.00"));
+
+        try
+        {
+            _saveData();
+        }
+        catch (StorageException ex)
+        {
+            Console.WriteLine("The order was placed but could not be saved: " + ex.Message);
+        }
     }
 
     private void ShowOrders()
