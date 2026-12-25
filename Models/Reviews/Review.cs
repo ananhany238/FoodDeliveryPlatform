@@ -1,4 +1,5 @@
 ﻿using FoodDeliveryPlatform.Exceptions;
+using System.Text.Json.Serialization;
 
 namespace FoodDeliveryPlatform.Models.Reviews;
 
@@ -45,6 +46,25 @@ public class Review
         _orderId = orderId;
         _comment = comment ?? "";
         _createdAt = DateTime.UtcNow;
+    }
+
+    [JsonConstructor]
+    public Review(int id, int customerId, int targetId, ReviewTargetType targetType, int orderId, int score, string comment, DateTime createdAt)
+    {
+        EnsurePositive(id, "Review id");
+        EnsurePositive(customerId, "Customer id");
+        EnsurePositive(targetId, "Target id");
+        EnsurePositive(orderId, "Order id");
+        Score = score;
+        _id = id;
+        _customerId = customerId;
+        _targetId = targetId;
+        _targetType = targetType;
+        _orderId = orderId;
+        _comment = comment ?? "";
+        _createdAt = createdAt;
+        if (id > _nextId)
+            _nextId = id;
     }
 
     private static void EnsurePositive(int value, string name)

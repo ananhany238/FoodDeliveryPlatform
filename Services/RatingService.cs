@@ -35,9 +35,7 @@ public class RatingService
         if (alreadyReviewed)
             throw new InvalidReviewException("You have already reviewed this item.");
 
-        IRateable target = targetType == ReviewTargetType.Restaurant
-            ? (IRateable)_restaurantService.GetRestaurant(targetId)
-            : (IRateable)_driverService.GetDriver(targetId);
+        IRateable target = FindTarget(targetType, targetId);
 
         if (target == null)
             throw new InvalidReviewException("The restaurant or driver for this order was not found.");
@@ -48,6 +46,39 @@ public class RatingService
         return review;
     }
 
+    public void LoadReviews(List<Review> loaded)
+    {
+        if (loaded == null)
+            throw new ArgumentNullException(nameof(loaded), "Review list cannot be null.");
+
+        List<IRateable> targets = new List<IRateable>();
+
+        foreach (Review review in loaded)
+        {
+            IRateable target;
+
+            try
+            {
+                target = FindTarget(review.TargetType, review.TargetId);
+            }
+            catch (DriverNotFoundException)
+            {
+                target = null;
+            }
+
+            if (target == null)
+                throw new StorageException($"Review {review.Id} refers to a {review.TargetType} with id {review.TargetId} that does not exist.");
+
+            targets.Add(target);
+        }
+
+        _reviews.Clear();
+        _reviews.AddRange(loaded);
+
+        for (int i = 0; i < loaded.Count; i++)
+            targets[i].AddRating(loaded[i]);
+    }
+
     public List<Review> GetReviewsFor(int targetId, ReviewTargetType targetType)
     {
         return _reviews.Where(r => r.TargetId == targetId && r.TargetType == targetType).ToList();
@@ -56,5 +87,12 @@ public class RatingService
     public List<Review> GetAllReviews()
     {
         return new List<Review>(_reviews);
+    }
+
+    private IRateable FindTarget(ReviewTargetType targetType, int targetId)
+    {
+        return targetType == ReviewTargetType.Restaurant
+            ? (IRateable)_restaurantService.GetRestaurant(targetId)
+            : (IRateable)_driverService.GetDriver(targetId);
     }
 }
