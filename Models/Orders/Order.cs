@@ -17,7 +17,8 @@ public class Order : ITrackable
     public Customer Customer { get; private set; }
     public Restaurant Restaurant { get; private set; }
     public Driver? Driver { get; private set; }
-    public List<OrderItem> Items { get; private set; }
+    private readonly List<OrderItem> _items;
+    public IReadOnlyList<OrderItem> Items => _items.AsReadOnly();
     public OrderStatus Status { get; private set; }
     public DateTime CreatedAt { get; private set; }
     public PromoCode? AppliedPromoCode { get; private set; }
@@ -81,7 +82,7 @@ public class Order : ITrackable
         Id = id;
         Customer = customer;
         Restaurant = restaurant;
-        Items = new List<OrderItem>(items);
+        _items = new List<OrderItem>(items);
 
         Status = OrderStatus.Placed;
         CreatedAt = DateTime.Now;
@@ -269,6 +270,11 @@ public class Order : ITrackable
 
         AppliedPromoCode = promo;
         DiscountAmount = discountAmount;
+    }
+
+    public override string ToString()
+    {
+        return $"Order {Id} | {Restaurant.Name} | {Status} | {FinalPrice:0.00}";
     }
 
     public OrderStatus GetCurrentStatus()

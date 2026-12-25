@@ -42,5 +42,10 @@ public abstract class PromoCode
                orderAmount >= MinimumOrderAmount;
     }
 
+    public override string ToString()
+    {
+        return $"{Code} ({GetType().Name}), minimum {MinimumOrderAmount:0.00}, expires {ExpiryDate:yyyy-MM-dd}";
+    }
+
     public abstract decimal CalculateDiscount(decimal orderAmount);
 }

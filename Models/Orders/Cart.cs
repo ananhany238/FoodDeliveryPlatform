@@ -4,11 +4,13 @@ using FoodDeliveryPlatform.Models.Users;
 
 namespace FoodDeliveryPlatform.Models.Orders;
 
-public class Cart {
+public class Cart
+{
     public int Id { get; private set; }
     public Restaurant Restaurant { get; private set; }
     public Customer Customer { get; private set; }
-    public List<CartItem> Items { get; private set; }
+    private readonly List<CartItem> _items = new List<CartItem>();
+    public IReadOnlyList<CartItem> Items => _items.AsReadOnly();
 
     public Cart(int id, Customer customer, Restaurant restaurant)
     {
@@ -21,7 +23,6 @@ public class Cart {
         Restaurant = restaurant ?? throw new ArgumentNullException(nameof(restaurant));
         Id = id;
 
-        Items = new List<CartItem>();
     }
 
 
@@ -39,7 +40,7 @@ public class Cart {
                 "You cannot add items from different restaurants.");
         }
 
-        Items.Add(item);
+        _items.Add(item);
     }
 
 
@@ -62,7 +63,7 @@ public class Cart {
             throw new InvalidCartException("Item not found in cart.");
         }
 
-        Items.Remove(itemToRemove);
+        _items.Remove(itemToRemove);
     }
 
 
@@ -80,15 +81,15 @@ public class Cart {
 
     public void Clear()
     {
-        Items.Clear();
+        _items.Clear();
     }
 
 
-    
+
     public override string ToString()
     {
         return $"Cart ID: {Id}\n" +
-               //$"Customer: {Customer.Name}\n" +
+               $"Customer: {Customer.Name}\n" +
                $"Restaurant: {Restaurant.Name}\n" +
                $"Items Count: {Items.Count}\n" +
                $"Subtotal: {CalculateSubtotal():C}";
