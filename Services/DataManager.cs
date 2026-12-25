@@ -120,7 +120,7 @@ public class DataManager
                 foreach (OrderItemSnapshot item in snapshot.Items)
                     items.Add(new OrderItem(item.Id, item.DishId, item.DishName, item.Quantity, item.SelectedSize, item.UnitPrice));
 
-                orders.Add(new Order(
+                Order order = new Order(
                     snapshot.Id,
                     customer,
                     restaurant,
@@ -131,7 +131,12 @@ public class DataManager
                     promo,
                     snapshot.DeliveryFee,
                     snapshot.DiscountAmount,
-                    snapshot.CancellationFee));
+                    snapshot.CancellationFee);
+
+                if (snapshot.DeliveryX != null && snapshot.DeliveryY != null)
+                    order.SetDeliveryLocation(new Location(snapshot.DeliveryX.Value, snapshot.DeliveryY.Value));
+
+                orders.Add(order);
             }
         }
         catch (Exception ex) when (ex is ArgumentException
@@ -159,7 +164,9 @@ public class DataManager
             PromoCode = order.AppliedPromoCode?.Code,
             DeliveryFee = order.DeliveryFee,
             DiscountAmount = order.DiscountAmount,
-            CancellationFee = order.CancellationFee
+            CancellationFee = order.CancellationFee,
+            DeliveryX = order.DeliveryLocation?.X,
+            DeliveryY = order.DeliveryLocation?.Y
         };
 
         foreach (OrderItem item in order.Items)

@@ -34,9 +34,13 @@ namespace FoodDeliveryPlatform
                 Console.WriteLine("Saving on exit is turned off so the damaged file is not overwritten.");
             }
 
-            CustomerMenu customerMenu = new CustomerMenu(customerService, restaurantService, cartService, orderService, promoService, deliveryService, ratingService);
+            CustomerMenu customerMenu = new CustomerMenu(customerService, restaurantService, cartService, orderService, promoService, deliveryService, ratingService, () =>
+            {
+                if (canSave)
+                    dataManager.SaveAll();
+            });
             RestaurantMenu restaurantMenu = new RestaurantMenu(restaurantService, orderService, deliveryService);
-            DriverMenu driverMenu = new DriverMenu(driverService, ratingService);
+            DriverMenu driverMenu = new DriverMenu(driverService, ratingService, orderService);
             AdminMenu adminMenu = new AdminMenu(restaurantService, orderService, driverService, ratingService, promoService, dataManager);
             MainMenu mainMenu = new MainMenu(customerMenu, restaurantMenu, driverMenu, adminMenu);
 

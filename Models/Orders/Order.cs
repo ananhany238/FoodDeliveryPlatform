@@ -1,5 +1,6 @@
 ﻿using FoodDeliveryPlatform.Exceptions;
 using FoodDeliveryPlatform.Interfaces;
+using FoodDeliveryPlatform.Models.Delivery;
 using FoodDeliveryPlatform.Models.Promotions;
 using FoodDeliveryPlatform.Models.Restaurants;
 using FoodDeliveryPlatform.Models.Users;
@@ -21,6 +22,7 @@ public class Order : ITrackable
     public DateTime CreatedAt { get; private set; }
     public PromoCode? AppliedPromoCode { get; private set; }
     public decimal DeliveryFee { get; private set; }
+    public Location? DeliveryLocation { get; private set; }
     public decimal DiscountAmount { get; private set; }
     public decimal CancellationFee { get; private set; }
 
@@ -234,6 +236,11 @@ public class Order : ITrackable
         Driver?.CompleteDelivery();
 
         return fee;
+    }
+
+    public void SetDeliveryLocation(Location location)
+    {
+        DeliveryLocation = location ?? throw new ArgumentNullException(nameof(location));
     }
 
     public void SetDeliveryFee(decimal deliveryFee)
