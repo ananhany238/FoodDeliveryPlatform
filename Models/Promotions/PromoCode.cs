@@ -1,3 +1,39 @@
 ﻿namespace FoodDeliveryPlatform.Models.Promotions;
 
-public abstract class PromoCode { }
+public abstract class PromoCode 
+{
+    public string Code { get; private set; }
+    public DateTime ExpiryDate { get; private set; }
+    public bool IsActive { get; private set; }
+    public decimal MinimumOrderAmount { get; private set; }
+
+    protected PromoCode(string code,DateTime expiryDate,decimal minimumOrderAmount)
+    {
+        if (string.IsNullOrWhiteSpace(code))
+            throw new ArgumentException("Invalid promo code.");
+
+        if (minimumOrderAmount < 0)
+            throw new ArgumentException("Invalid minimum order amount.");
+
+        Code = code;
+        ExpiryDate = expiryDate;
+        MinimumOrderAmount = minimumOrderAmount;
+        IsActive = true;
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+    }
+
+    public bool IsValid(decimal orderAmount)
+    {
+        return IsActive &&
+               DateTime.Now <= ExpiryDate &&
+               orderAmount >= MinimumOrderAmount;
+    }
+
+    public abstract decimal CalculateDiscount(decimal orderAmount);
+
+
+}

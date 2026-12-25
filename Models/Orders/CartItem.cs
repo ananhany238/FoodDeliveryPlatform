@@ -33,20 +33,15 @@ public class CartItem {
     }
 
 
-    //public decimal CalculateTotal()
-    //{
-    //    decimal unitPrice = Dish.CalculatePrice();
+    public decimal CalculateTotal()
+    {
+        decimal unitPrice = Dish.CalculatePrice( SelectedSize,SelectedExtras);
 
-    //    foreach (Extra extra in SelectedExtras)
-    //    {
-    //        unitPrice += extra.Price;
-    //    }
-
-    //    return unitPrice * Quantity;
-    //}
+        return unitPrice * Quantity;
+    }
 
 
-    // Update quantity
+
     public void UpdateQuantity(int quantity)
     {
         if (quantity <= 0)
@@ -74,11 +69,11 @@ public class CartItem {
     }
 
 
-    // ToString
-    //public override string ToString()
-    //{
-    //    return $"{Dish.Name} x {Quantity} - {CalculateTotal():C}";
-    //}
+    
+    public override string ToString()
+    {
+        return $"{Dish.Name} x {Quantity} - {CalculateTotal():C}";
+    }
 
 
 
