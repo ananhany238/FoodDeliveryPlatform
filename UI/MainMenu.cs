@@ -2,7 +2,7 @@
 
 public class MainMenu
 {
-    private const bool ShowErrorDetails = true;
+    private const bool ShowErrorDetails = false;
 
     private readonly CustomerMenu _customerMenu;
     private readonly RestaurantMenu _restaurantMenu;
