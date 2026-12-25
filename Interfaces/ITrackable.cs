@@ -1,3 +1,8 @@
-﻿namespace FoodDeliveryPlatform.Interfaces;
+﻿using FoodDeliveryPlatform.Models.Orders;
 
-public interface ITrackable { }
+namespace FoodDeliveryPlatform.Interfaces;
+
+public interface ITrackable
+{
+    OrderStatus GetCurrentStatus();
+}

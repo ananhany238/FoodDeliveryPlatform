@@ -88,7 +88,7 @@ public class Cart {
     public override string ToString()
     {
         return $"Cart ID: {Id}\n" +
-               $"Customer: {Customer.Name}\n" +
+               //$"Customer: {Customer.Name}\n" +
                $"Restaurant: {Restaurant.Name}\n" +
                $"Items Count: {Items.Count}\n" +
                $"Subtotal: {CalculateSubtotal():C}";

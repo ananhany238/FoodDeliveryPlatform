@@ -1,11 +1,13 @@
-﻿using FoodDeliveryPlatform.Models.Users;
-using FoodDeliveryPlatform.Models.Restaurants;
-using FoodDeliveryPlatform.Exceptions;
+﻿using FoodDeliveryPlatform.Exceptions;
+using FoodDeliveryPlatform.Interfaces;
 using FoodDeliveryPlatform.Models.Promotions;
+using FoodDeliveryPlatform.Models.Restaurants;
+using FoodDeliveryPlatform.Models.Users;
 
 
 namespace FoodDeliveryPlatform.Models.Orders;
-public class Order {
+public class Order : ITrackable
+{
 
     public int Id { get; private set; }
     public Customer Customer { get; private set; }
@@ -153,5 +155,11 @@ public class Order {
 
         AppliedPromoCode = promo;
         DiscountAmount = discountAmount;
+    }
+
+
+    public OrderStatus GetCurrentStatus()
+    {
+        return Status;
     }
 }

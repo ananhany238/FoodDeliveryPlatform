@@ -46,13 +46,11 @@ public class PromoService
 
         PromoCode promo = GetPromoCode(code);
 
-        if (!promo.IsValid())
-            throw new InvalidPromoCodeException(
-                "Promo code is expired or inactive.");
+        if (!promo.IsValid(order.TotalPrice))
+            throw new InvalidPromoCodeException("Promo code is expired or inactive.");
 
         if (order.TotalPrice < promo.MinimumOrderAmount)
-            throw new InvalidPromoCodeException(
-                "Order amount is less than the minimum required amount.");
+            throw new InvalidPromoCodeException("Order amount is less than the minimum required amount.");
 
         decimal discount;
 
