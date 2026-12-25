@@ -1,3 +1,81 @@
-﻿namespace FoodDeliveryPlatform.Models.Orders;
+﻿using FoodDeliveryPlatform.Exceptions;
+using FoodDeliveryPlatform.Models.Restaurants;
 
-public class CartItem { }
+namespace FoodDeliveryPlatform.Models.Orders;
+
+public class CartItem {
+
+    public int Id { get; private set; }
+    public Dish Dish { get; private set; }
+
+    public int Quantity { get; private set; }
+
+    public DishSize SelectedSize { get; private set; }
+
+    public List<Extra> SelectedExtras { get; private set; }
+
+    public CartItem(int id, Dish dish, int quantity,DishSize selectedSize, List<Extra>? selectedExtras = null)
+    {
+        if (id <= 0)
+            throw new InvalidCartException("Invalid item ID.");
+
+        if (dish == null)
+            throw new ArgumentNullException(nameof(dish));
+
+        if (quantity <= 0)
+            throw new InvalidCartException("Quantity must be greater than zero.");
+
+        Id = id;
+        Dish = dish;
+        Quantity = quantity;
+        SelectedSize = selectedSize;
+        SelectedExtras = selectedExtras ?? new List<Extra>();
+    }
+
+
+    public decimal CalculateTotal()
+    {
+        decimal unitPrice = Dish.CalculatePrice( SelectedSize,SelectedExtras);
+
+        return unitPrice * Quantity;
+    }
+
+
+
+    public void UpdateQuantity(int quantity)
+    {
+        if (quantity <= 0)
+        {
+            throw new InvalidCartException(
+                "Quantity must be greater than zero.");
+        }
+
+        Quantity = quantity;
+    }
+
+    public void UpdateSize(DishSize newSize)
+    {
+        SelectedSize = newSize;
+    }
+
+    public void UpdateExtras(List<Extra> newExtras)
+    {
+        if (newExtras == null)
+        {
+            throw new InvalidCartException("Extras list cannot be null.");
+        }
+
+        SelectedExtras = new List<Extra>(newExtras);
+    }
+
+
+    
+    public override string ToString()
+    {
+        return $"{Dish.Name} x {Quantity} - {CalculateTotal():C}";
+    }
+
+
+
+
+}

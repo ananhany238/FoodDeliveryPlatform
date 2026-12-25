@@ -1,1 +1,22 @@
-﻿[]
+﻿[
+  {
+    "Id": 1,
+    "Name": "Sara Ali",
+    "Phone": "01011111111",
+    "Address": "12 Palm Street"
+  },
+  {
+    "Id": 2,
+    "Name": "Mona Adel",
+    "Phone": "01022222222",
+    "Address": "7 Garden Road"
+  },
+  {
+    "kind": "premium",
+    "Id": 3,
+    "Name": "Laila Hosny",
+    "Phone": "01066666666",
+    "Address": "3 Lake View",
+    "DiscountPercent": 20
+  }
+]

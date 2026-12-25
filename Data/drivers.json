@@ -1,1 +1,35 @@
-﻿[]
+﻿[
+  {
+    "Id": 1,
+    "Name": "Omar Hassan",
+    "Phone": "01033333333",
+    "Location": {
+      "X": 2,
+      "Y": 3
+    },
+    "IsAvailable": true,
+    "CurrentOrderId": null
+  },
+  {
+    "Id": 2,
+    "Name": "Youssef Nabil",
+    "Phone": "01044444444",
+    "Location": {
+      "X": 1,
+      "Y": 1
+    },
+    "IsAvailable": true,
+    "CurrentOrderId": null
+  },
+  {
+    "Id": 3,
+    "Name": "Hady Samir",
+    "Phone": "01055555555",
+    "Location": {
+      "X": 8,
+      "Y": 8
+    },
+    "IsAvailable": false,
+    "CurrentOrderId": null
+  }
+]

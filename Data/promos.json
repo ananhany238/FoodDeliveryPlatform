@@ -1,1 +1,25 @@
-﻿[]
+﻿[
+  {
+    "kind": "percentage",
+    "Code": "SAVE10",
+    "ExpiryDate": "2027-12-31T00:00:00",
+    "IsActive": true,
+    "MinimumOrderAmount": 50,
+    "Percentage": 10
+  },
+  {
+    "kind": "fixed",
+    "Code": "FLAT30",
+    "ExpiryDate": "2027-12-31T00:00:00",
+    "IsActive": true,
+    "MinimumOrderAmount": 100,
+    "DiscountAmount": 30
+  },
+  {
+    "kind": "freedelivery",
+    "Code": "FREESHIP",
+    "ExpiryDate": "2027-12-31T00:00:00",
+    "IsActive": true,
+    "MinimumOrderAmount": 0
+  }
+]
