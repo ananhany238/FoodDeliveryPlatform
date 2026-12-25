@@ -1,4 +1,6 @@
-﻿namespace FoodDeliveryPlatform.Models.Restaurants;
+﻿using FoodDeliveryPlatform.Models.Delivery;
+
+namespace FoodDeliveryPlatform.Models.Restaurants;
 
 public class Restaurant
 {
@@ -6,6 +8,8 @@ public class Restaurant
     private string _name = string.Empty;
     private string _address = string.Empty;
     private Menu _menu = new Menu();
+
+    public Location? Location { get; private set; }
 
     public int Id
     {
@@ -68,10 +72,18 @@ public class Restaurant
         Address = newAddress;
     }
 
-    
+
+    public void UpdateLocation(double latitude, double longitude)
+    {
+        Location = new Location(latitude, longitude, Address);
+    }
+
+
 
     public override string ToString()
     {
         return Id + " - " + Name + " (" + Address + ")";
     }
+
+
 }

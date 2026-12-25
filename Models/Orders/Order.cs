@@ -18,6 +18,8 @@ public class Order : ITrackable
     public PromoCode? AppliedPromoCode { get; private set; }
     public decimal DeliveryFee { get; private set; }
     public decimal DiscountAmount { get; private set; }
+    public int DriverId { get; private set; }
+    public decimal CancellationFee { get; private set; }
     public decimal FinalPrice
     {
         get
@@ -118,11 +120,32 @@ public class Order : ITrackable
 
     public void Cancel()
     {
-        if (Status == OrderStatus.Delivered ||
-            Status == OrderStatus.Cancelled)
+        if (Status == OrderStatus.Delivered || Status == OrderStatus.Cancelled)
+            throw new InvalidOrderStatusException("This order cannot be cancelled.");
+
+        decimal orderAmount = TotalPrice + DeliveryFee;
+
+        switch (Status)
         {
-            throw new InvalidOrderStatusException(
-                "This order cannot be cancelled.");
+            case OrderStatus.Placed:
+                CancellationFee = 0;
+                break;
+
+            case OrderStatus.Accepted:
+                CancellationFee = orderAmount * 0.10m;
+                break;
+
+            case OrderStatus.Preparing:
+                CancellationFee = orderAmount * 0.25m;
+                break;
+
+            case OrderStatus.ReadyForPickup:
+                CancellationFee = orderAmount * 0.50m;
+                break;
+
+            case OrderStatus.PickedUp:
+                CancellationFee = orderAmount;
+                break;
         }
 
         Status = OrderStatus.Cancelled;
@@ -161,5 +184,21 @@ public class Order : ITrackable
     public OrderStatus GetCurrentStatus()
     {
         return Status;
+    }
+
+    public void AssignDriver(int driverId)
+    {
+        if (driverId <= 0)
+            throw new ArgumentException("Invalid driver ID.");
+
+        if (DriverId != 0)
+            throw new InvalidOperationException(
+                "This order already has a driver.");
+
+        if (Status != OrderStatus.ReadyForPickup)
+            throw new InvalidOrderStatusException(
+                "A driver can only be assigned to an order that is ready for pickup.");
+
+        DriverId = driverId;
     }
 }
