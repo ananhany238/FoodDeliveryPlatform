@@ -53,7 +53,7 @@ Or open the solution in Visual Studio and press F5.
 
 Data is saved after checkout, when you choose **Exit**, and from **Admin > Save all data**. Closing the window after other changes loses them.
 
-The app reads and writes the copy of the data in the build output folder, for example `bin/Debug/net11.0/Data`, not the `Data` folder in the source.
+The app reads and writes the copy of the data in the `Data` folder in the source.
 
 ## Project structure
 
