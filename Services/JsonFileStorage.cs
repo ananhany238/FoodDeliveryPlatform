@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using FoodDeliveryPlatform.Exceptions;
 
@@ -11,7 +11,7 @@ public class JsonFileStorage
 
     public JsonFileStorage(string folderName = "Data")
     {
-        _folder = Path.Combine(AppContext.BaseDirectory, folderName);
+        _folder = ResolveFolder(folderName);
         _options = new JsonSerializerOptions
         {
             WriteIndented = true,
@@ -78,5 +78,20 @@ public class JsonFileStorage
         {
             throw new StorageException($"{fileName} could not be read because access was denied.");
         }
+    }
+
+    private static string ResolveFolder(string folderName)
+    {
+        DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);
+
+        while (directory != null)
+        {
+            if (directory.GetFiles("*.csproj").Length > 0)
+                return Path.Combine(directory.FullName, folderName);
+
+            directory = directory.Parent;
+        }
+
+        return Path.Combine(AppContext.BaseDirectory, folderName);
     }
 }
